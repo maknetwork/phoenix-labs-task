@@ -1,0 +1,258 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FORM_SCHEMA — snapshot > matches the expected JSON shape snapshot 1`] = `
+{
+  "screens": [
+    {
+      "branches": [
+        {
+          "condition": {
+            "operator": "<",
+            "value": 18,
+          },
+          "target": "end:ineligible:underage",
+        },
+        {
+          "default": true,
+          "target": "screen-2",
+        },
+      ],
+      "id": "screen-1",
+      "key": "age",
+      "prompt": "What is your age?",
+      "screenNumber": 1,
+      "type": "number",
+    },
+    {
+      "id": "screen-2",
+      "key": "weight",
+      "next": "screen-3",
+      "prompt": "Enter your weight in kilograms.",
+      "screenNumber": 2,
+      "type": "number",
+    },
+    {
+      "id": "screen-3",
+      "key": "height",
+      "next": "screen-4",
+      "prompt": "Enter your height in centimeters.",
+      "screenNumber": 3,
+      "type": "number",
+    },
+    {
+      "branches": [
+        {
+          "condition": {
+            "operator": "<",
+            "value": 25,
+          },
+          "target": "end:ineligible:bmi_too_low",
+        },
+        {
+          "condition": {
+            "operator": ">=",
+            "value": 40,
+          },
+          "target": "end:clinical_review:high_bmi",
+        },
+        {
+          "default": true,
+          "target": "screen-5",
+        },
+      ],
+      "compute": {
+        "formula": "bmi",
+        "inputs": [
+          "weight",
+          "height",
+        ],
+      },
+      "id": "screen-4",
+      "key": "bmi",
+      "screenNumber": 4,
+      "type": "computed",
+    },
+    {
+      "branches": [
+        {
+          "condition": {
+            "operator": "==",
+            "value": "Yes",
+          },
+          "target": "end:ineligible:pregnancy",
+        },
+        {
+          "default": true,
+          "target": "screen-6",
+        },
+      ],
+      "id": "screen-5",
+      "key": "pregnant",
+      "options": [
+        "Yes",
+        "No",
+      ],
+      "prompt": "Are you currently pregnant?",
+      "screenNumber": 5,
+      "type": "radio",
+    },
+    {
+      "id": "screen-6",
+      "key": "comorbidConditions",
+      "next": "screen-7",
+      "options": [
+        "Hypertension",
+        "Dyslipidemia",
+        "Sleep Apnea",
+        "GERD",
+        "Thyroid Disorder",
+      ],
+      "prompt": "Which chronic conditions have you been diagnosed with? (Select all that apply)",
+      "screenNumber": 6,
+      "type": "checkbox",
+    },
+    {
+      "branches": [
+        {
+          "condition": {
+            "operator": "==",
+            "value": "Yes",
+          },
+          "target": "screen-8",
+        },
+        {
+          "default": true,
+          "target": "screen-9",
+        },
+      ],
+      "id": "screen-7",
+      "key": "hasDiabetes",
+      "options": [
+        "Yes",
+        "No",
+      ],
+      "prompt": "Have you ever been diagnosed with diabetes?",
+      "screenNumber": 7,
+      "type": "radio",
+    },
+    {
+      "branches": [
+        {
+          "condition": {
+            "operator": ">",
+            "value": 9,
+          },
+          "target": "end:ineligible:uncontrolled_diabetes",
+        },
+        {
+          "default": true,
+          "target": "screen-9",
+        },
+      ],
+      "id": "screen-8",
+      "key": "hba1c",
+      "prompt": "Enter your latest HbA1c (%) result.",
+      "screenNumber": 8,
+      "type": "number",
+    },
+    {
+      "id": "screen-9",
+      "key": "bloodPressure",
+      "next": "screen-10",
+      "options": [
+        "Normal (< 120/80)",
+        "Elevated (120–129 / <80)",
+        "Stage 1 Hypertension (130–139 / 80–89)",
+        "Stage 2 Hypertension (≥140 / ≥90)",
+        "Hypertensive Crisis (>180 / >120)",
+      ],
+      "prompt": "Check all that apply based on your most recent blood pressure reading.",
+      "screenNumber": 9,
+      "type": "checkbox",
+    },
+    {
+      "branches": [
+        {
+          "condition": {
+            "operator": "includes",
+            "value": "GLP-1 receptor agonist",
+          },
+          "target": "end:clinical_review:already_on_therapy",
+        },
+        {
+          "default": true,
+          "target": "screen-11",
+        },
+      ],
+      "id": "screen-10",
+      "key": "medications",
+      "options": [
+        "ACE inhibitors",
+        "Beta blockers",
+        "Statins",
+        "Thyroid medication",
+        "GLP-1 receptor agonist",
+      ],
+      "prompt": "Which medications are you currently prescribed?",
+      "screenNumber": 10,
+      "type": "checkbox",
+    },
+    {
+      "id": "screen-11",
+      "key": "smokes",
+      "next": "screen-12",
+      "options": [
+        "Yes",
+        "No",
+      ],
+      "prompt": "Do you currently smoke tobacco?",
+      "screenNumber": 11,
+      "type": "radio",
+    },
+    {
+      "id": "screen-12",
+      "key": "alcoholFrequency",
+      "next": "screen-13",
+      "options": [
+        "Never",
+        "Monthly",
+        "Weekly",
+        "Daily",
+      ],
+      "prompt": "How often do you consume alcohol?",
+      "screenNumber": 12,
+      "type": "radio",
+    },
+    {
+      "id": "screen-13",
+      "key": "activityLevel",
+      "next": "screen-14",
+      "options": [
+        "Sedentary",
+        "Light (1–2x/week)",
+        "Moderate (3–4x/week)",
+        "Vigorous (5+/week)",
+      ],
+      "prompt": "How would you describe your typical activity level?",
+      "screenNumber": 13,
+      "type": "radio",
+    },
+    {
+      "id": "screen-14",
+      "key": "dietHabits",
+      "next": "end:final_evaluation",
+      "options": [
+        "High sugar intake",
+        "High processed foods",
+        "Frequent sugary beverages",
+        "High fiber diet",
+        "Balanced diet",
+      ],
+      "prompt": "Which best describes your diet? (Select all that apply)",
+      "screenNumber": 14,
+      "type": "checkbox",
+    },
+  ],
+  "version": "1.0.0",
+}
+`;
