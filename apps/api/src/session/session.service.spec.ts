@@ -159,7 +159,7 @@ describe("SessionService.saveAnswer", () => {
     expect((result as { outcome: string }).outcome).toBe("ineligible");
   });
 
-  it("returns next screen for age > 75 instead of early clinical review", async () => {
+  it("returns clinical review when age > 75", async () => {
     mockPrisma.session.findUnique.mockResolvedValue({
       id: "s1",
       status: "IN_PROGRESS",
@@ -174,8 +174,8 @@ describe("SessionService.saveAnswer", () => {
       value: 80,
     });
 
-    expect(result.done).toBe(false);
-    expect((result as { screen: { id: string } }).screen.id).toBe("screen-2");
+    expect(result.done).toBe(true);
+    expect((result as { outcome: string }).outcome).toBe("clinical_review");
   });
 
   it("throws BadRequestException for unknown screen", async () => {

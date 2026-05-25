@@ -2,8 +2,8 @@ import { describe, it, expect } from "vitest";
 import { FORM_SCHEMA, getScreenById, getFirstScreen } from "./form-definition";
 
 describe("FORM_SCHEMA — structural integrity", () => {
-  it("has exactly 14 input/computed screens (15 including result)", () => {
-    expect(FORM_SCHEMA.screens.length).toBe(14);
+  it("has exactly 15 screens", () => {
+    expect(FORM_SCHEMA.screens.length).toBe(15);
   });
 
   it("every screen has a unique id", () => {
@@ -88,6 +88,13 @@ describe("FORM_SCHEMA — structural integrity", () => {
         expect(screen.key, `Screen ${screen.id} missing key`).toBeDefined();
       }
     });
+  });
+
+  it("ends with an explicit final evaluation screen", () => {
+    const finalScreen = FORM_SCHEMA.screens.at(-1);
+    expect(finalScreen?.id).toBe("screen-15");
+    expect(finalScreen?.type).toBe("result");
+    expect(finalScreen?.next).toBe("end:final_evaluation");
   });
 });
 

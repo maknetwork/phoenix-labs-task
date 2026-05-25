@@ -13,6 +13,13 @@ exports[`FORM_SCHEMA — snapshot > matches the expected JSON shape snapshot 1`]
           "target": "end:ineligible:underage",
         },
         {
+          "condition": {
+            "operator": ">",
+            "value": 75,
+          },
+          "target": "end:clinical_review:age",
+        },
+        {
           "default": true,
           "target": "screen-2",
         },
@@ -240,7 +247,7 @@ exports[`FORM_SCHEMA — snapshot > matches the expected JSON shape snapshot 1`]
     {
       "id": "screen-14",
       "key": "dietHabits",
-      "next": "end:final_evaluation",
+      "next": "screen-15",
       "options": [
         "High sugar intake",
         "High processed foods",
@@ -251,6 +258,12 @@ exports[`FORM_SCHEMA — snapshot > matches the expected JSON shape snapshot 1`]
       "prompt": "Which best describes your diet? (Select all that apply)",
       "screenNumber": 14,
       "type": "checkbox",
+    },
+    {
+      "id": "screen-15",
+      "next": "end:final_evaluation",
+      "screenNumber": 15,
+      "type": "result",
     },
   ],
   "version": "1.0.0",

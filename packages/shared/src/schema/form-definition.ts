@@ -14,6 +14,10 @@ export const FORM_SCHEMA: FormSchema = {
           condition: { operator: "<", value: 18 },
           target: "end:ineligible:underage",
         },
+        {
+          condition: { operator: ">", value: 75 },
+          target: "end:clinical_review:age",
+        },
         { default: true, target: "screen-2" },
       ],
     },
@@ -193,6 +197,12 @@ export const FORM_SCHEMA: FormSchema = {
         "High fiber diet",
         "Balanced diet",
       ],
+      next: "screen-15",
+    },
+    {
+      id: "screen-15",
+      screenNumber: 15,
+      type: "result",
       next: "end:final_evaluation",
     },
   ],

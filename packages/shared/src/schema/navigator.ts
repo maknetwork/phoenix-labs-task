@@ -105,5 +105,5 @@ export function getScreenIndex(screenId: string): number {
 }
 
 export function getTotalInputScreens(): number {
-  return FORM_SCHEMA.screens.filter((s) => s.type !== "computed").length;
+  return FORM_SCHEMA.screens.length;
 }

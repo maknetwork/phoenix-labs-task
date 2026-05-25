@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,10 @@ export function CheckboxScreen({
 }: CheckboxScreenProps) {
   const [selected, setSelected] = useState<string[]>(defaultValue ?? []);
   const legendId = `legend-${id}`;
+
+  useEffect(() => {
+    setSelected(defaultValue ?? []);
+  }, [defaultValue]);
 
   function toggle(option: string) {
     setSelected((prev) =>

@@ -117,6 +117,20 @@ export default function FormPage() {
         return;
       }
 
+      if (screen.type === "result") {
+        const response = await api.saveAnswer(
+          store.sessionId,
+          screen.id,
+          "evaluate",
+        );
+
+        if (response.done) {
+          store.setOutcome(response.outcome, response.reason);
+          router.push("/form/result");
+        }
+        return;
+      }
+
       const response = await api.saveAnswer(store.sessionId, screen.id, value);
 
       if (response.done) {
@@ -137,7 +151,9 @@ export default function FormPage() {
     if (screen?.type === "computed") {
       handleAnswer(0);
     }
-    // only trigger for computed screens
+    if (screen?.type === "result") {
+      handleAnswer("evaluate");
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen?.type]);
 
@@ -175,6 +191,26 @@ export default function FormPage() {
             aria-hidden="true"
           />
           <p className="text-muted-foreground text-sm">Calculating your BMI…</p>
+        </div>
+      </FormShell>
+    );
+  }
+
+  if (screen.type === "result") {
+    return (
+      <FormShell screenNumber={screen.screenNumber} total={TOTAL_SCREENS}>
+        <div
+          className="flex flex-col items-center py-12 gap-4"
+          aria-live="polite"
+          data-testid={`screen-${screen.id}`}
+        >
+          <div
+            className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"
+            aria-hidden="true"
+          />
+          <p className="text-muted-foreground text-sm">
+            Reviewing your eligibility…
+          </p>
         </div>
       </FormShell>
     );

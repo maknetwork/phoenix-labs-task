@@ -1,30 +1,37 @@
-export type ScreenType = 'number' | 'radio' | 'checkbox' | 'computed' | 'result';
+export type ScreenType =
+  | "number"
+  | "radio"
+  | "checkbox"
+  | "computed"
+  | "result";
 
-export type OutcomeType = 'eligible' | 'ineligible' | 'clinical_review';
+export type OutcomeType = "eligible" | "ineligible" | "clinical_review";
 
 export type EndTarget =
-  | 'end:ineligible:underage'
-  | 'end:ineligible:bmi_too_low'
-  | 'end:ineligible:pregnancy'
-  | 'end:ineligible:uncontrolled_diabetes'
-  | 'end:clinical_review:age'
-  | 'end:clinical_review:high_bmi'
-  | 'end:clinical_review:already_on_therapy'
-  | 'end:final_evaluation';
+  | "end:ineligible:underage"
+  | "end:ineligible:bmi_too_low"
+  | "end:ineligible:pregnancy"
+  | "end:ineligible:uncontrolled_diabetes"
+  | "end:clinical_review:age"
+  | "end:clinical_review:high_bmi"
+  | "end:clinical_review:already_on_therapy"
+  | "end:final_evaluation";
+
+export type ScreenTarget = `screen-${number}`;
 
 export interface Condition {
-  operator: '<' | '>' | '<=' | '>=' | '==' | 'includes' | 'count_gte';
+  operator: "<" | ">" | "<=" | ">=" | "==" | "includes" | "count_gte";
   value: number | string | string[];
 }
 
 export interface Branch {
   condition?: Condition;
   default?: true;
-  target: string | EndTarget;
+  target: ScreenTarget | EndTarget;
 }
 
 export interface ComputeConfig {
-  formula: 'bmi';
+  formula: "bmi";
   inputs: string[];
 }
 
@@ -37,7 +44,7 @@ export interface FormScreen {
   options?: string[];
   compute?: ComputeConfig;
   branches?: Branch[];
-  next?: string;
+  next?: ScreenTarget | EndTarget;
 }
 
 export interface FormSchema {

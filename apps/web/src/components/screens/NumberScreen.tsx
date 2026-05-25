@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,6 +25,10 @@ export function NumberScreen({
 }: NumberScreenProps) {
   const [value, setValue] = useState<string>(defaultValue?.toString() ?? "");
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setValue(defaultValue?.toString() ?? "");
+  }, [defaultValue]);
 
   const inputId = `input-${fieldKey}`;
   const errorId = `error-${fieldKey}`;

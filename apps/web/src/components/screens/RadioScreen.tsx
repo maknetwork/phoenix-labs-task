@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -29,6 +29,10 @@ export function RadioScreen({
   const [error, setError] = useState<string | null>(null);
   const legendId = `legend-${id}`;
   const errorId = `error-${id}`;
+
+  useEffect(() => {
+    setSelected(defaultValue ?? "");
+  }, [defaultValue]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
